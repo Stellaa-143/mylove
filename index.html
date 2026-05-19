@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffb6d9,#ffcce6,#ffd6eb);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+    position:relative;
+}
+
+/* Floating Hearts */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#ff4d88;
+    animation:float 8s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:0.8;
+    }
+
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Main Container */
+
+.container{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    margin:auto;
+    padding:60px 25px;
+}
+
+/* Title */
+
+h1{
+    text-align:center;
+    font-size:3.5rem;
+    margin-bottom:40px;
+    font-weight:700;
+    text-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+/* Poem Box */
+
+.poem{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    padding:45px;
+    border-radius:35px;
+    line-height:2.1;
+    font-size:1.1rem;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+/* Button */
+
+.button-container{
+    text-align:center;
+    margin-top:45px;
+}
+
+button{
+    padding:18px 45px;
+    border:none;
+    border-radius:50px;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    background:white;
+    color:#ff4d88;
+    transition:0.3s ease;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff4d88;
+    color:white;
+}
+
+/* Popup */
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    color:#ff4d88;
+    padding:45px;
+    border-radius:30px;
+    width:90%;
+    max-width:420px;
+    text-align:center;
+    z-index:100;
+    transition:0.4s ease;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.popup.active{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+.popup p{
+    font-size:1.2rem;
+    line-height:1.8;
+    font-weight:500;
+}
+
+/* Overlay */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s ease;
+    z-index:50;
+}
+
+.overlay.active{
+    opacity:1;
+    pointer-events:all;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:2.3rem;
+    }
+
+    .poem{
+        padding:28px;
+        font-size:1rem;
+        line-height:1.9;
+    }
+
+    button{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+<h1>For My Favorite Person ❤️</h1>
+
+<div class="poem">
+
+We matched on Hinge some random day,<br>
+and somehow you just found your way<br>
+straight into every thought I had,<br>
+now every silence feels too bad.<br><br>
+
+The way we talked just felt so smooth,<br>
+no awkward starts, no careful moves,<br>
+like we had skipped the stranger phase<br>
+and fell into familiar ways.<br><br>
+
+Your texts would light up all my day,<br>
+pulling my full attention your way,<br>
+I’d catch myself just staring dumb,<br>
+waiting to see what message comes.<br><br>
+
+Then comes the videos you’d send,<br>
+those little kisses through the lens,<br>
+your lips so soft against the screen,<br>
+making my thoughts turn far from clean.<br><br>
+
+And on god, your selfies hit too hard,<br>
+those close up angles drop my guard,<br>
+your pretty face so close to mine,<br>
+it should honestly be a crime.<br><br>
+
+Then those mirror pictures appear,<br>
+and suddenly my thoughts aren’t clear,<br>
+you in your pants and bra tight,<br>
+showing your cleavage just right.<br><br>
+
+Your soft belly peeking through<br>
+somehow makes you hotter too,<br>
+real and hard to miss,<br>
+the kind of body made to kiss.<br><br>
+
+And when your bra holds up your tits,<br>
+damn, my self control just quits,<br>
+my head gets lost in fantasy,<br>
+imagining you here with me.<br><br>
+
+But deeper than the lust you spark,<br>
+deeper than the racing heart,<br>
+it’s how natural this feels with you<br>
+that keeps pulling me right through.<br><br>
+
+Because somewhere between each kiss,<br>
+each teasing pic, each little bliss,<br>
+you stopped feeling like just a match<br>
+and turned into my favorite catch.
+
+</div>
+
+<div class="button-container">
+    <button onclick="showLove()">
+        Click Me ❤️
+    </button>
+</div>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+    <h2>❤️</h2>
+    <p>
+        I love you darling,<br><br>
+        can I be your boyfriend?
+    </p>
+</div>
+
+<script>
+
+/* Floating hearts */
+
+const heartsContainer = document.querySelector('.hearts');
+
+function createHeart(){
+
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+    heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+}
+
+setInterval(createHeart,250);
+
+/* Popup */
+
+function showLove(){
+
+    document.getElementById('popup').classList.add('active');
+
+    document.getElementById('overlay').classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>
